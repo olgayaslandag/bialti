@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-brand-burgundy: #8b1e2b;
+  --color-brand-burgundy-dark: #6b0217;
+  --color-on-brand-burgundy: #ffffff;
+  --color-warm-stone: #f5f3ef;
+  --color-on-warm-stone: #1c1e21;
+  --color-surface-container: #edeae4;
+  --color-charcoal: #1c1e21;
+  --color-on-charcoal: #f5f3ef;
+  --color-charcoal-muted: #9ca3af;
+  --color-footer-bg: #131517;
+  --color-on-footer: #e5e7eb;
+  --color-border-subtle: #e5e2dc;
+  --color-ink: #1c1e21;
+  --color-ink-muted: #5a5d62;
+  --color-outline-soft: #8b7171;
+  --color-dark-surface: #26292d;
+  --color-dark-outline-variant: #32353a;
+  --color-dark-outline: #6e7278;
+  --color-tertiary: #003935;
+
+  --font-display: var(--font-montserrat), "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: var(--font-montserrat), "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-title: var(--font-montserrat), "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-montserrat), "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-carrois-gothic), "Carrois Gothic", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-reddit-mono), "Reddit Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #1c1e21;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #8b1e2b;
+    color: #ffffff;
+  }
+}
+
+.font-display-tight {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.text-balance {
+  text-wrap: balance;
+}

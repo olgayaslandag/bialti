@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products Mega Menu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f291ae8c3d19505e===../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-burgundy': '#8B1E2B',
+        'on-brand-burgundy': '#FFFFFF',
+        'warm-stone': '#F5F3EF',
+        'on-warm-stone': '#1C1E21',
+        'charcoal': '#1C1E21',
+        'on-charcoal': '#F5F3EF',
+        'charcoal-muted': '#9CA3AF',
+        'footer-bg': '#131517',
+        'on-footer': '#E5E7EB',
+        'border-subtle': '#E5E2DC',
+        'light-primary': '#8B1E2B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6B0217',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#524343',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5F3EF',
+        'light-on-secondary-container': '#1C1E21',
+        'light-tertiary': '#003935',
+        'light-on-tertiary': '#FFFFFF',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1C1E21',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#EDEAE4',
+        'light-surface-container-high': '#E5E2DC',
+        'light-on-surface': '#1C1E21',
+        'light-on-surface-variant': '#5A5D62',
+        'light-outline': '#8B7171',
+        'light-outline-variant': '#E5E2DC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFB3B3',
+        'dark-on-primary': '#680016',
+        'dark-primary-container': '#8B1E2B',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#D7C2C1',
+        'dark-on-secondary': '#3A2D2D',
+        'dark-background': '#131517',
+        'dark-on-background': '#F5F3EF',
+        'dark-surface': '#1C1E21',
+        'dark-surface-container-lowest': '#131517',
+        'dark-surface-container-low': '#1C1E21',
+        'dark-surface-container': '#26292D',
+        'dark-surface-container-high': '#32353A',
+        'dark-on-surface': '#F5F3EF',
+        'dark-on-surface-variant': '#B4B8BE',
+        'dark-outline': '#6E7278',
+        'dark-outline-variant': '#32353A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Montserrat"', 'sans-serif'],
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Carrois Gothic"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '800' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Carrois+Gothic&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased m-0 p-0">
+  <div class="w-full bg-light-surface border-t-2 border-brand-burgundy border-b border-x border-light-outline-variant shadow-lg">
+    <div class="px-8 py-8 grid grid-cols-12 gap-8 items-stretch">
+      <!-- Left 9 Columns: 8 Product Categories (2x4 Grid) -->
+      <div class="col-span-9 flex flex-col gap-5">
+        <div class="flex items-center justify-between pb-2 border-b border-light-outline-variant">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-4 bg-brand-burgundy rounded-full" aria-hidden="true"></span>
+            <h3 class="font-label text-label-md text-light-on-surface uppercase tracking-wider">ARCHITECTURAL OUTDOOR SOLUTIONS</h3>
+          </div>
+          <a href="#products" class="inline-flex items-center gap-1 font-label text-label-sm text-brand-burgundy hover:underline underline-offset-4">
+            <span>View All Systems (8)</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-x-6 gap-y-3">
+          <a href="#products" class="group flex items-center gap-4 p-2.5 rounded-sm border border-transparent hover:border-light-outline-variant hover:bg-warm-stone transition-colors">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDEu-uUpzVszeAkpIwn4EyADF0MsnliXAUZHmR2qukId9H3FmhQ9VFOBKHptqre7mDC02IkHMQNIwZjLgv7y5ftIOVo4-VgXzScahCjuuIE67fOI9KtiYZZWWBfAgSzbKoHK4OUh2frf65PxuBS_GPgS6H8XzuVpKsMIdkbDYAuiGFWCtK2Qj3zaU2KINiCrtGLE1lisTGKQrdHzDiUjEcITwPUopZmAGWknzecJIk1n3ubz3uK3fGNz6I" alt="Bioclimatic Solutions" class="w-16 h-16 rounded-sm object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="5a047d02fc92cf57===../images/prod_bioclimatic.jpg">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span class="font-title text-title-md text-light-on-surface group-hover:text-brand-burgundy transition-colors">Bioclimatic Solutions</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Motorized rotating aluminum louver roof systems</span>
+            </div>
+          </a>
+
+          <a href="#products" class="group flex items-center gap-4 p-2.5 rounded-sm border border-transparent hover:border-light-outline-variant hover:bg-warm-stone transition-colors">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDuNdTWs_5uf948xCkjwRaKRNvES56D_ZdHbwpyCk_wFcfRB8hKM4P9XEUUV0auZQHUHV6--Px0LkfJWeh-ANxmJNAaaAewUxvT-ZAgMAlsdZ6OZc227zuEQW7A8RfEIP-piUogcvIQhBaSZ5oXdAAgVAyW7-xmrVh9Hq1eBRPf8MlMo2QdjmSldLAOE8O6rWaxroM8hnoag6fMl_qreDyN5-Ok6Dn0vwDD5uDHP6fQijCf_wxJJYr8byyKnMo" alt="Fabric Pergola Solutions" class="w-16 h-16 rounded-sm object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="187d0541f977f567===../images/prod_fabric_pergola.jpg">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span class="font-title text-title-md text-light-on-surface group-hover:text-brand-burgundy transition-colors">Fabric Pergola Solutions</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Waterproof blackout retractable pergola systems</span>
+            </div>
+          </a>
+
+          <a href="#products" class="group flex items-center gap-4 p-2.5 rounded-sm border border-transparent hover:border-light-outline-variant hover:bg-warm-stone transition-colors">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEQAywM2kJzpdlaeFHUe53PfoaNcx8K31CnsrwtVIcCBjwvPwIO8CLPoCKkwXVZZjTQwtRrJVTBxIcoI1yfvWDNhkKX65E3I03LpP9rAaYxX8nTnIG3o1Hq9zDsIQv9_bMWwgqAPzUaCt9HdsDGxa4HUQo-xfjOfwmVdAXXfuZBAHdMXFSPEswxVDQOGC1K256Yy6RiBp-dVMwbFHjrslby1g5x39o88wouykBGN71n3HkgMr0jVfq_RmvqQ" alt="Winter Garden Solutions" class="w-16 h-16 rounded-sm object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="70390a580a55a0b6===../images/prod_winter_garden.jpg">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span class="font-title text-title-md text-light-on-surface group-hover:text-brand-burgundy transition-colors">Winter Garden Solutions</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Thermally insulated glass &amp; aluminum enclosures</span>
+            </div>
+          </a>
+
+          <a href="#products" class="group flex items-center gap-4 p-2.5 rounded-sm border border-transparent hover:border-light-outline-variant hover:bg-warm-stone transition-colors">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBd2WOeqZH6i-RfpspDrn9L2nKkOk0iApno-lyj-h1xnEkYKHZbWKXc6ocDsWk6rtzdDVWjf8HMj8pfHtuL4Ozu1jlZrqMUw7jzZe8W4aIA0PJG8SSp5jleuVRhegSf8GPxzqUZBXECPyOPlqmdXzAHK4R1ttfjzpzq33gKy5pmo2Zu_LyztVmsja7i7IkThEd_Uk5E1tbhqyh-NTk-2gSuCDsCjCiw6VrypVt3O7_Aqi40PQHn-P71OI4WcDkrpA" alt="Guillotine Glass Solutions" class="w-16 h-16 rounded-sm object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="c0416ac782a265af===../images/prod_guillotine_glass.jpg">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span class="font-title text-title-md text-light-on-surface group-hover:text-brand-burgundy transition-colors">Guillotine Glass Solutions</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Motorized vertical-sliding insulated glass systems</span>
+            </div>
+          </a>
+
+          <a href="#products" class="group flex items-center gap-4 p-2.5 rounded-sm border border-transparent hover:border-light-outline-variant hover:bg-warm-stone transition-colors">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBB65gh8r4keSbmY7aU6pLuLF7-T9rC6QOKXIvuvrYyJuH5IaySbtyYxzltMdTgg471X48z19xDMi0wfPOlv3SMr6F_afDeyKzaW3Eu_BJB4PVR-23btoK4hIfiZB3tQJcVhUv9Wz4Nmwbxotc_hXVivIIopGTKIcZEMO8gdX56OMtaSv3N0zERRl6xO-SBjx9EoxUDWBaN5zfbEx2DZp8L74_2oeXT8GWPF9ipzYdf9QDdAlNih7i_" alt="Zip Screen Solutions" class="w-16 h-16 rounded-sm object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="2a01edc47def7f68===../images/prod_zip_screen.jpg">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span class="font-title text-title-md text-light-on-surface group-hover:text-brand-burgundy transition-colors">Zip Screen Solutions</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Wind-resistant vertical outdoor shading screens</span>
+            </div>
+          </a>
+
+          <a href="#products" class="group flex items-center gap-4 p-2.5 rounded-sm border border-transparent hover:border-light-outline-variant hover:bg-warm-stone transition-colors">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDfah8L36og82E64oANtnHlr1Z0IWf75sEcegjLn29vlW7AT-8n9SngwJyylZvQ8k_f8HGdgWotQuP0gw0Q6hWVvHcCpfA-ClGEODAGSkAZR4WYniXjnMoA8h7SlAoRCEeBpsjo6gxqI7Z0SSO2rr-madjWmyGkRXV_19SRtXkeOshg9pn_NLj-51eFktxKbIlPJXjq_I9chLFsc375PhdmoPNDMR7qOKAYSmh3mwuWy-X83MjXUKRq8QMt" alt="Sliding System Solutions" class="w-16 h-16 rounded-sm object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="1290e52022e1ccdd===../images/prod_sliding_glass.jpg">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span class="font-title text-title-md text-light-on-surface group-hover:text-brand-burgundy transition-colors">Sliding System Solutions</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Threshold-free panoramic sliding glass walls</span>
+            </div>
+          </a>
+
+          <a href="#products" class="group flex items-center gap-4 p-2.5 rounded-sm border border-transparent hover:border-light-outline-variant hover:bg-warm-stone transition-colors">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTY8ig37Cb1JYLM22gtv1eraML9jwHBKDB6-jXR7BglOTJjxuT8QNuUlfLdsh50zMjlHX-BzwVvziFyEKsqoWuIno4j7B5Du7tepNZSomKInhpndZsXknYGi4OCI8IUrwZVaSopTtJiLDUTVpx3hYRmQe0tZ2kUNvKUgBg-5DA5yeRBYbocyqQiQdFSgO4eJy7YD4cZKX8jvfGUXz4jU0-AGwdIJ7yfaEgmtgkUT7Eqwb50xZVy21Xyj6s" alt="Wind Breaker Solutions" class="w-16 h-16 rounded-sm object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="7952fb0045c9a8dc===../images/prod_wind_breaker.jpg">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span class="font-title text-title-md text-light-on-surface group-hover:text-brand-burgundy transition-colors">Wind Breaker Solutions</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Telescopic &amp; fixed glass wind barrier panels</span>
+            </div>
+          </a>
+
+          <a href="#products" class="group flex items-center gap-4 p-2.5 rounded-sm border border-transparent hover:border-light-outline-variant hover:bg-warm-stone transition-colors">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDKAyLcKVrCIVN81COmXAjhsasnyWWJWJfHuxaab3_A2HeZcGhcBiFnzdoJ96yGn_ph5RDOlrndkIjNASCcxRawUCBYiQbhA3O_KETZ0GtORydfRXyjf0sULa9m6OL5b4u6Nma1H6m07NUc7QkG2ezJPocQyPiRbieF61lMieIx5zOaI4HcPgvbkAXXXzMC-tStQ17YsJ1BVRbT-JKlBvU6REeNYpDzq0YaMX6Tw55QHSVHBgC4bN9RP_t01L58A8Y" alt="Special Solutions" class="w-16 h-16 rounded-sm object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="344b190eaf1e3285===../images/prod_special_solutions.jpg">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span class="font-title text-title-md text-light-on-surface group-hover:text-brand-burgundy transition-colors">Special Solutions</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Custom architectural engineering &amp; bespoke builds</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right 3 Columns: Featured 3D Discovery & Quote Card -->
+      <div class="col-span-3 flex flex-col justify-between bg-charcoal text-on-charcoal rounded-md p-6">
+        <div class="flex flex-col gap-3">
+          <span class="inline-flex items-center self-start px-2.5 py-1 rounded-sm bg-brand-burgundy text-on-brand-burgundy font-label text-label-sm uppercase tracking-wider">FREE PROJECT DESIGN</span>
+          <h4 class="font-headline text-title-lg text-on-brand-burgundy uppercase leading-snug">Custom 3D Survey &amp; Quote for Your Space</h4>
+          <p class="font-body text-body-sm text-charcoal-muted">
+            Select the ideal shading and glazing system for your terrace, garden, or commercial venue with our engineers.
+          </p>
+          <ul class="flex flex-col gap-2 pt-2 border-t border-dark-outline-variant font-body text-body-sm text-on-charcoal">
+            <li class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-body-md text-brand-burgundy" aria-hidden="true">check_circle</span>
+              <span>Complimentary On-Site Survey</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-body-md text-brand-burgundy" aria-hidden="true">check_circle</span>
+              <span>3D Architectural Modeling</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-body-md text-brand-burgundy" aria-hidden="true">check_circle</span>
+              <span>CE &amp; ISO Certified Production</span>
+            </li>
+          </ul>
+        </div>
+        <a href="#quote" class="mt-5 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm bg-brand-burgundy text-on-brand-burgundy font-label text-label-md uppercase tracking-wider hover:bg-light-primary-container transition-colors">
+          <span>Get a Free Quote</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>
