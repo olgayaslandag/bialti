@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
@@ -63,6 +63,19 @@ function FlagIcon({
   );
 }
 
+function subscribeScroll(cb: () => void) {
+  window.addEventListener('scroll', cb, { passive: true });
+  return () => window.removeEventListener('scroll', cb);
+}
+
+function getScrollSnapshot() {
+  return window.scrollY > 36;
+}
+
+function getScrollServerSnapshot() {
+  return false;
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
   const { lang, setLang, t } = useLanguage();
@@ -73,6 +86,11 @@ export function SiteHeader() {
   const [prevPath, setPrevPath] = useState(pathname);
   const headerRef = useRef<HTMLElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const scrolled = useSyncExternalStore(
+    subscribeScroll,
+    getScrollSnapshot,
+    getScrollServerSnapshot
+  );
 
   if (pathname !== prevPath) {
     setPrevPath(pathname);
@@ -80,6 +98,9 @@ export function SiteHeader() {
     setMobileOpen(false);
     setSearchOpen(false);
   }
+
+  const isHome = pathname === '/';
+  const isOverlay = isHome && !scrolled && !openMenu && !mobileOpen;
 
   useEffect(() => {
     function handleOutside(e: MouseEvent) {
@@ -147,20 +168,30 @@ export function SiteHeader() {
 
   return (
     <>
-      {/* Top Utility Bar (scrolls away) */}
-      <div className="bg-footer-bg text-on-footer border-b border-dark-outline-variant hidden sm:block">
+      {/* Top Utility Bar (scrolls away; overlays hero on homepage) */}
+      <div
+        className={`border-b hidden sm:block transition-colors duration-200 ${
+          isHome
+            ? 'absolute inset-x-0 top-0 z-40 bg-black/25 backdrop-blur-[2px] border-white/15 text-white'
+            : 'bg-footer-bg text-on-footer border-dark-outline-variant'
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
           <div className="flex items-center gap-6">
             <a
               href="tel:+902126741512"
-              className="inline-flex items-center gap-1.5 font-label text-[12px] text-charcoal-muted hover:text-white transition-colors tabular-nums whitespace-nowrap shrink-0"
+              className={`inline-flex items-center gap-1.5 font-label text-[12px] hover:text-white transition-colors tabular-nums whitespace-nowrap shrink-0 ${
+                isHome ? 'text-white/85' : 'text-charcoal-muted'
+              }`}
             >
               <Phone className="w-3.5 h-3.5" aria-hidden="true" />
               <span>+90 (212) 674 15 12</span>
             </a>
             <a
               href="mailto:info@bialti.com"
-              className="hidden md:inline-flex items-center gap-1.5 font-label text-[12px] text-charcoal-muted hover:text-white transition-colors whitespace-nowrap shrink-0"
+              className={`hidden md:inline-flex items-center gap-1.5 font-label text-[12px] hover:text-white transition-colors whitespace-nowrap shrink-0 ${
+                isHome ? 'text-white/85' : 'text-charcoal-muted'
+              }`}
             >
               <Mail className="w-3.5 h-3.5" aria-hidden="true" />
               <span>info@bialti.com</span>
@@ -198,11 +229,21 @@ export function SiteHeader() {
 
       <header
         ref={headerRef}
-        className="sticky top-0 z-40 bg-white border-b border-border-subtle"
+        className={`z-40 border-b transition-all duration-200 ${
+          isHome
+            ? `fixed inset-x-0 ${
+                scrolled ? 'top-0' : 'top-0 sm:top-9'
+              }`
+            : 'sticky top-0'
+        } ${
+          isOverlay
+            ? 'bg-transparent border-white/15 text-white'
+            : 'bg-white/95 backdrop-blur-md border-border-subtle text-charcoal shadow-sm'
+        }`}
       >
         {/* Main Navbar */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-6">
-          <BialtiLogo tone="light" />
+          <BialtiLogo tone={isOverlay ? 'dark' : 'light'} />
 
           <nav
             aria-label="Main menu"
@@ -216,9 +257,11 @@ export function SiteHeader() {
               aria-expanded={openMenu === 'corporate'}
               aria-controls="mega-menu-corporate"
               className={`inline-flex items-center gap-1 font-label text-[12px] font-semibold uppercase tracking-[0.04em] transition-colors cursor-pointer whitespace-nowrap shrink-0 py-2 ${
-                isCorporateActive || openMenu === 'corporate'
-                  ? 'text-brand-burgundy'
-                  : 'text-charcoal hover:text-brand-burgundy'
+                isOverlay
+                  ? 'text-white hover:text-white/80'
+                  : isCorporateActive || openMenu === 'corporate'
+                    ? 'text-brand-burgundy'
+                    : 'text-charcoal hover:text-brand-burgundy'
               }`}
             >
               <span>{t.navCorporate}</span>
@@ -229,7 +272,10 @@ export function SiteHeader() {
                 aria-hidden="true"
               />
             </button>
-            <span className="h-7 w-px bg-border-subtle" aria-hidden="true" />
+            <span
+              className={`h-7 w-px ${isOverlay ? 'bg-white/25' : 'bg-border-subtle'}`}
+              aria-hidden="true"
+            />
 
             <button
               type="button"
@@ -239,9 +285,11 @@ export function SiteHeader() {
               aria-expanded={openMenu === 'products'}
               aria-controls="mega-menu-products"
               className={`inline-flex items-center gap-1 font-label text-[12px] font-semibold uppercase tracking-[0.04em] transition-colors cursor-pointer whitespace-nowrap shrink-0 py-2 ${
-                isProductsActive || openMenu === 'products'
-                  ? 'text-brand-burgundy'
-                  : 'text-charcoal hover:text-brand-burgundy'
+                isOverlay
+                  ? 'text-white hover:text-white/80'
+                  : isProductsActive || openMenu === 'products'
+                    ? 'text-brand-burgundy'
+                    : 'text-charcoal hover:text-brand-burgundy'
               }`}
             >
               <span>{t.navProducts}</span>
@@ -252,43 +300,67 @@ export function SiteHeader() {
                 aria-hidden="true"
               />
             </button>
-            <span className="h-7 w-px bg-border-subtle" aria-hidden="true" />
+            <span
+              className={`h-7 w-px ${isOverlay ? 'bg-white/25' : 'bg-border-subtle'}`}
+              aria-hidden="true"
+            />
 
             <Link
               href="/projects"
               className={`font-label text-[12px] font-semibold uppercase tracking-[0.04em] transition-colors whitespace-nowrap shrink-0 py-2 ${
-                isProjectsActive
-                  ? 'text-brand-burgundy'
-                  : 'text-charcoal hover:text-brand-burgundy'
+                isOverlay
+                  ? 'text-white hover:text-white/80'
+                  : isProjectsActive
+                    ? 'text-brand-burgundy'
+                    : 'text-charcoal hover:text-brand-burgundy'
               }`}
             >
               {t.navProjects}
             </Link>
-            <span className="h-7 w-px bg-border-subtle" aria-hidden="true" />
+            <span
+              className={`h-7 w-px ${isOverlay ? 'bg-white/25' : 'bg-border-subtle'}`}
+              aria-hidden="true"
+            />
 
             <Link
               href="/products/bioclimatic/bialti-360#specs"
-              className="font-label text-[12px] font-semibold uppercase tracking-[0.04em] text-charcoal hover:text-brand-burgundy transition-colors whitespace-nowrap shrink-0 py-2"
+              className={`font-label text-[12px] font-semibold uppercase tracking-[0.04em] transition-colors whitespace-nowrap shrink-0 py-2 ${
+                isOverlay
+                  ? 'text-white hover:text-white/80'
+                  : 'text-charcoal hover:text-brand-burgundy'
+              }`}
             >
               {t.navCatalog}
             </Link>
-            <span className="h-7 w-px bg-border-subtle" aria-hidden="true" />
+            <span
+              className={`h-7 w-px ${isOverlay ? 'bg-white/25' : 'bg-border-subtle'}`}
+              aria-hidden="true"
+            />
 
             <Link
               href="/news"
               className={`font-label text-[12px] font-semibold uppercase tracking-[0.04em] transition-colors whitespace-nowrap shrink-0 py-2 ${
-                isNewsActive
-                  ? 'text-brand-burgundy'
-                  : 'text-charcoal hover:text-brand-burgundy'
+                isOverlay
+                  ? 'text-white hover:text-white/80'
+                  : isNewsActive
+                    ? 'text-brand-burgundy'
+                    : 'text-charcoal hover:text-brand-burgundy'
               }`}
             >
               {t.navNews}
             </Link>
-            <span className="h-7 w-px bg-border-subtle" aria-hidden="true" />
+            <span
+              className={`h-7 w-px ${isOverlay ? 'bg-white/25' : 'bg-border-subtle'}`}
+              aria-hidden="true"
+            />
 
             <a
               href="#contact"
-              className="font-label text-[12px] font-semibold uppercase tracking-[0.04em] text-charcoal hover:text-brand-burgundy transition-colors whitespace-nowrap shrink-0 py-2"
+              className={`font-label text-[12px] font-semibold uppercase tracking-[0.04em] transition-colors whitespace-nowrap shrink-0 py-2 ${
+                isOverlay
+                  ? 'text-white hover:text-white/80'
+                  : 'text-charcoal hover:text-brand-burgundy'
+              }`}
             >
               {t.navContact}
             </a>
@@ -302,7 +374,11 @@ export function SiteHeader() {
                 setSearchOpen(true);
               }}
               aria-label="Site search"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full text-charcoal hover:bg-warm-stone focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-burgundy transition-colors cursor-pointer"
+              className={`inline-flex items-center justify-center w-9 h-9 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-burgundy transition-colors cursor-pointer ${
+                isOverlay
+                  ? 'text-white hover:bg-white/15'
+                  : 'text-charcoal hover:bg-warm-stone'
+              }`}
             >
               <Search className="w-[18px] h-[18px]" aria-hidden="true" />
             </button>
@@ -319,7 +395,11 @@ export function SiteHeader() {
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-[6px] text-charcoal hover:bg-warm-stone transition-colors cursor-pointer"
+              className={`lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-[6px] transition-colors cursor-pointer ${
+                isOverlay
+                  ? 'text-white hover:bg-white/15'
+                  : 'text-charcoal hover:bg-warm-stone'
+              }`}
             >
               {mobileOpen ? (
                 <X className="w-5 h-5" aria-hidden="true" />

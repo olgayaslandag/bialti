@@ -1,8 +1,9 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowDown, ShieldCheck, Layers, Ruler } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Layers, Ruler } from 'lucide-react';
 import { PRODUCT_GROUPS, PROJECTS, ARTICLES, MEDIA } from '@/lib/data';
 import { ArchImage } from '@/components/ArchImage';
 import { QuoteForm } from '@/components/QuoteForm';
+import { HeroSlider } from '@/components/HeroSlider';
 
 export default function HomePage() {
   const featuredProject = PROJECTS.find((p) => p.featured) || PROJECTS[0];
@@ -11,87 +12,7 @@ export default function HomePage() {
 
   return (
     <>
-      {/* ARCHITECTURAL HERO */}
-      <section className="relative bg-charcoal text-on-charcoal overflow-hidden border-b border-dark-outline-variant">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          <div className="lg:col-span-6 flex flex-col justify-center gap-5">
-            <span className="inline-flex items-center self-start px-3 py-1 rounded-[4px] bg-brand-burgundy text-white font-label text-[11px] font-semibold uppercase tracking-[0.06em]">
-              Architectural Outdoor Living · Istanbul
-            </span>
-            <h1 className="font-display text-[34px] sm:text-[42px] lg:text-[48px] leading-[1.12] font-extrabold text-white uppercase tracking-[-0.02em] text-balance">
-              Engineered Aluminum Pergola &amp; Glazing Systems
-            </h1>
-            <p className="font-body text-[16px] leading-[1.6] text-charcoal-muted max-w-prose">
-              BIALTI designs, extrudes, and manufactures bioclimatic louvered roofs, retractable fabric pergolas, winter gardens, and motorized guillotine glass enclosures for four-season residential and hospitality architecture.
-            </p>
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link
-                href="/products/bioclimatic"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[6px] bg-brand-burgundy text-white font-label text-[13px] font-bold uppercase tracking-[0.05em] hover:bg-brand-burgundy-dark transition-colors whitespace-nowrap"
-              >
-                <span>Explore Bioclimatic</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-              <a
-                href="#products"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-dark-outline text-on-charcoal font-label text-[13px] font-bold uppercase tracking-[0.05em] hover:border-white hover:text-white transition-colors whitespace-nowrap"
-              >
-                <span>All 8 Systems</span>
-                <ArrowDown className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 flex">
-            <div className="relative w-full aspect-[16/10] lg:aspect-auto lg:min-h-[380px] rounded-[12px] overflow-hidden border border-dark-outline-variant">
-              <ArchImage
-                src={MEDIA.heroBioclimatic}
-                alt="BIALTI bioclimatic aluminum louvered pergola terrace"
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Full-Width Key Figures Row */}
-        <div className="border-t border-dark-outline-variant bg-footer-bg/70">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="flex flex-col gap-1">
-              <span className="font-display text-[26px] lg:text-[30px] font-extrabold text-white tabular-nums leading-none">
-                15+
-              </span>
-              <span className="font-label text-[11px] font-semibold uppercase tracking-[0.05em] text-charcoal-muted">
-                Years of Engineering
-              </span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="font-display text-[26px] lg:text-[30px] font-extrabold text-white tabular-nums leading-none">
-                10,000+ m²
-              </span>
-              <span className="font-label text-[11px] font-semibold uppercase tracking-[0.05em] text-charcoal-muted">
-                Indoor CNC Facility
-              </span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="font-display text-[26px] lg:text-[30px] font-extrabold text-white tabular-nums leading-none">
-                500+
-              </span>
-              <span className="font-label text-[11px] font-semibold uppercase tracking-[0.05em] text-charcoal-muted">
-                Delivered Projects
-              </span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="font-display text-[26px] lg:text-[30px] font-extrabold text-white tabular-nums leading-none">
-                8+
-              </span>
-              <span className="font-label text-[11px] font-semibold uppercase tracking-[0.05em] text-charcoal-muted">
-                Export Countries
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroSlider />
 
       {/* 8 ARCHITECTURAL PRODUCT GROUPS */}
       <section id="products" className="py-16 lg:py-20 bg-white border-b border-border-subtle scroll-mt-24">
