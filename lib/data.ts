@@ -8,10 +8,8 @@ export const LOCAL_FALLBACKS = {
 } as const;
 
 export const MEDIA = {
-  logoLight:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBTCFFebzr-y94_SIN2QfAoJFVvPlNdp8GKLhEN7N1JSTR_LO_uonkc-jRbcbqy3FxwI2Af58zMGOgA6doite-brJJK8iszjT9nQrMCeSlErE_7BDVV9cotTSzvrPHcV79RnWNFvaMqeMx99x3MAFBj_vvJCimOAOaZApwHfaeuLE9B729rzJ4ZEbNgFqd3sscfY-xjbTJKv-dNejpzimQlCNRYhFtJmmyvpz8hMv3TMb2xHczNY-dxnoFM',
-  logoDark:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDufnSFWSyCy3aiNjK9egeEmtW47rJj7Tub4PJNWGiP3odckhVNSNwr0OMn26hfoXXs5zuEHuYF9liKjfML80spx2uaNVY2XZv7pZdOUBaYgEbX5D-pNgLLVtwW-wIvGWGpB9pPUSYckZcI-xMR1d7oOcFhW_3U40505SIWhm-6zgTrGaCTedYWGlhC3duhKYTLprVtJLzQYZmkE4OTiskoUpXuGoa5ispoBSJSYnFG9PZOTMLPqpEvYvg',
+  logoLight: '/images/bialti-logo-light.png',
+  logoDark: '/images/bialti-logo-dark.png',
   heroBioclimatic:
     'https://lh3.googleusercontent.com/aida/ALJJyrAwESpC9bRxJ56HosYUdPPR_oSZVrPW8CfesxJ9ZXK13goGAhPYKtrpw8njrpwMDLqsBAXE5O0A6Mzd8X_hV9uGFlxCbJ5TdIG9sC9JqR_LXCe9oMgWhOcq57OgctaGpe1dVDiG6QUZD-6DebXdwkkueKnv9tfm_thqCdKv6OyfSsTfRCRTzB8q8JfMk3FG8m3DogVnU69zzsEc5m5I1l636Lmyjwt4RiSvOKHMddc0B0YiKjqrRmTnJPQ',
   detailLouverMotor:

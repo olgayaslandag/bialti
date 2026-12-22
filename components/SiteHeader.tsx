@@ -323,11 +323,13 @@ export function SiteHeader() {
             />
 
             <Link
-              href="/products/bioclimatic/bialti-360#specs"
+              href="/catalog"
               className={`font-label text-[12px] font-semibold uppercase tracking-[0.04em] transition-colors whitespace-nowrap shrink-0 py-2 ${
                 isOverlay
                   ? 'text-white hover:text-white/80'
-                  : 'text-charcoal hover:text-brand-burgundy'
+                  : pathname.startsWith('/catalog')
+                    ? 'text-brand-burgundy'
+                    : 'text-charcoal hover:text-brand-burgundy'
               }`}
             >
               {t.navCatalog}
@@ -576,7 +578,7 @@ export function SiteHeader() {
                   </div>
                   <div className="flex flex-col gap-1.5">
                     <Link
-                      href="/products/bioclimatic/bialti-360#specs"
+                      href="/catalog"
                       onClick={() => setOpenMenu(null)}
                       className="group flex items-start gap-3 p-2.5 rounded-[6px] hover:bg-warm-stone transition-colors"
                     >
@@ -591,7 +593,7 @@ export function SiteHeader() {
                       </div>
                     </Link>
                     <Link
-                      href="/products/bioclimatic/bialti-360#specs"
+                      href="/catalog#quote"
                       onClick={() => setOpenMenu(null)}
                       className="group flex items-start gap-3 p-2.5 rounded-[6px] hover:bg-warm-stone transition-colors"
                     >
@@ -827,7 +829,7 @@ export function SiteHeader() {
                   {t.navProjects}
                 </Link>
                 <Link
-                  href="/products/bioclimatic/bialti-360#specs"
+                  href="/catalog"
                   className="py-2 font-label text-[13px] font-bold uppercase tracking-wider text-charcoal hover:text-brand-burgundy border-b border-border-subtle"
                 >
                   {t.navCatalog}
@@ -973,7 +975,7 @@ export function SiteHeader() {
                               {proj.title}
                             </p>
                             <p className="font-body text-[12px] text-ink-muted">
-                              {proj.location} · {proj.area}
+                              {proj.sector} · {proj.area}
                             </p>
                           </div>
                           <ArrowRight className="w-3.5 h-3.5 text-brand-burgundy shrink-0" aria-hidden="true" />

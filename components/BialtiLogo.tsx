@@ -12,20 +12,23 @@ type BialtiLogoProps = {
 
 export function BialtiLogo({ tone = 'light', className = '' }: BialtiLogoProps) {
   const isDark = tone === 'dark';
-  const [imgFailed, setImgFailed] = useState(false);
+  const src = isDark ? MEDIA.logoDark : MEDIA.logoLight;
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const imgFailed = failedSrc === src;
 
   return (
     <Link
       href="/"
-      className={`inline-flex flex-col items-stretch w-36 shrink-0 gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-burgundy rounded-sm ${className}`}
+      className={`inline-flex flex-col items-stretch w-36 shrink-0 gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-burgundy rounded-sm ${className}`}
       aria-label="BIALTI Outdoor Solutions Home"
     >
       {!imgFailed ? (
         <img
-          src={isDark ? MEDIA.logoDark : MEDIA.logoLight}
+          src={src}
           alt="BIALTI"
-          referrerPolicy="no-referrer"
-          onError={() => setImgFailed(true)}
+          width={478}
+          height={98}
+          onError={() => setFailedSrc(src)}
           className="w-full h-auto object-contain block"
         />
       ) : (
@@ -41,7 +44,7 @@ export function BialtiLogo({ tone = 'light', className = '' }: BialtiLogoProps) 
       )}
       <span
         className={`w-full text-center font-label text-[9px] font-semibold uppercase leading-none whitespace-nowrap ${
-          isDark ? 'text-charcoal-muted' : 'text-ink-muted'
+          isDark ? 'text-white/80' : 'text-ink-muted'
         }`}
         style={{ letterSpacing: '0.23em' }}
       >

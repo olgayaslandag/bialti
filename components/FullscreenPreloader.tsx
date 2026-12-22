@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 
 // Set to false once review is complete so the preloader dismisses normally.
@@ -52,10 +53,21 @@ const LETTERS: LetterConfig[] = [
 ];
 
 export function FullscreenPreloader() {
+  const pathname = usePathname();
+  const [prevPath, setPrevPath] = useState(pathname);
   const [visible, setVisible] = useState(true);
   const [cycle, setCycle] = useState(0);
 
+  // Trigger preloader again whenever the route path changes
+  if (pathname !== prevPath) {
+    setPrevPath(pathname);
+    setVisible(true);
+    setCycle((c) => c + 1);
+  }
+
   useEffect(() => {
+    if (!visible) return;
+
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -74,19 +86,21 @@ export function FullscreenPreloader() {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    const duration = cycle === 0 ? 1950 : 1650;
+
     const timer = window.setTimeout(
       () => {
         setVisible(false);
         document.body.style.overflow = prevOverflow;
       },
-      prefersReduced ? 350 : 1950
+      prefersReduced ? 320 : duration
     );
 
     return () => {
       window.clearTimeout(timer);
       document.body.style.overflow = prevOverflow;
     };
-  }, []);
+  }, [visible, cycle]);
 
   return (
     <AnimatePresence>
@@ -95,7 +109,7 @@ export function FullscreenPreloader() {
           key="bialti-preloader"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, y: '-5%' }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           onClick={() => {
             if (!PRELOADER_PREVIEW_LOOP) setVisible(false);
           }}
@@ -144,7 +158,7 @@ export function FullscreenPreloader() {
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{
-                  duration: 1.55,
+                  duration: cycle === 0 ? 1.55 : 1.3,
                   delay: 0.15,
                   ease: [0.22, 1, 0.36, 1],
                 }}

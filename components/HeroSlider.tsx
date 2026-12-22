@@ -145,7 +145,7 @@ export function HeroSlider() {
       <div className="h-16 sm:h-[116px] shrink-0" aria-hidden="true" />
 
       {/* Center Slide Copy */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 flex-1 flex flex-col justify-center py-8">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 flex-1 flex flex-col justify-center py-6">
         <div className="max-w-2xl">
           <AnimatePresence mode="wait">
             <motion.div
@@ -194,70 +194,70 @@ export function HeroSlider() {
             </motion.div>
           </AnimatePresence>
         </div>
+      </div>
 
-        {/* Bottom Slider Controls Row */}
-        <div className="mt-10 sm:mt-12 flex items-center justify-between gap-4">
-          {/* Slide Progress Indicators */}
-          <div className="flex items-center gap-3" role="tablist" aria-label="Slide selection">
-            {SLIDES.map((s, idx) => {
-              const isActive = idx === active;
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={`Slide ${idx + 1}: ${s.title}`}
-                  onClick={() => setActive(idx)}
-                  className="group flex flex-col gap-1.5 cursor-pointer py-1"
+      {/* Bottom Slider Controls Row — anchored directly above the stats strip */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 pb-5 sm:pb-6 shrink-0 flex items-center justify-between gap-4">
+        {/* Slide Progress Indicators */}
+        <div className="flex items-center gap-3" role="tablist" aria-label="Slide selection">
+          {SLIDES.map((s, idx) => {
+            const isActive = idx === active;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={`Slide ${idx + 1}: ${s.title}`}
+                onClick={() => setActive(idx)}
+                className="group flex flex-col gap-1.5 cursor-pointer py-1"
+              >
+                <span
+                  className={`font-mono text-[11px] leading-none tabular-nums transition-colors ${
+                    isActive
+                      ? 'text-white font-semibold'
+                      : 'text-white/55 group-hover:text-white/85'
+                  }`}
                 >
-                  <span
-                    className={`font-mono text-[11px] leading-none tabular-nums transition-colors ${
-                      isActive
-                        ? 'text-white font-semibold'
-                        : 'text-white/55 group-hover:text-white/85'
-                    }`}
-                  >
-                    0{idx + 1}
-                  </span>
-                  <span className="relative w-10 sm:w-14 h-[2px] bg-white/25 overflow-hidden rounded-full block">
-                    {isActive && (
-                      <motion.span
-                        key={`${s.id}-${active}-${paused ? 'p' : 'r'}`}
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: paused ? 1 : 1 }}
-                        transition={{
-                          duration: paused ? 0.2 : AUTO_ADVANCE_MS / 1000,
-                          ease: 'linear',
-                        }}
-                        className="absolute inset-0 bg-brand-burgundy origin-left"
-                      />
-                    )}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                  0{idx + 1}
+                </span>
+                <span className="relative w-10 sm:w-14 h-[2px] bg-white/25 overflow-hidden rounded-full block">
+                  {isActive && (
+                    <motion.span
+                      key={`${s.id}-${active}-${paused ? 'p' : 'r'}`}
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: paused ? 1 : 1 }}
+                      transition={{
+                        duration: paused ? 0.2 : AUTO_ADVANCE_MS / 1000,
+                        ease: 'linear',
+                      }}
+                      className="absolute inset-0 bg-brand-burgundy origin-left"
+                    />
+                  )}
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
-          {/* Prev / Next Arrows */}
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={goPrev}
-              aria-label="Previous slide"
-              className="w-10 h-10 rounded-full border border-white/35 bg-black/25 backdrop-blur-[2px] text-white flex items-center justify-center hover:bg-brand-burgundy hover:border-brand-burgundy transition-colors cursor-pointer"
-            >
-              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={goNext}
-              aria-label="Next slide"
-              className="w-10 h-10 rounded-full border border-white/35 bg-black/25 backdrop-blur-[2px] text-white flex items-center justify-center hover:bg-brand-burgundy hover:border-brand-burgundy transition-colors cursor-pointer"
-            >
-              <ChevronRight className="w-5 h-5" aria-hidden="true" />
-            </button>
-          </div>
+        {/* Prev / Next Arrows */}
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous slide"
+            className="w-10 h-10 rounded-full border border-white/35 bg-black/25 backdrop-blur-[2px] text-white flex items-center justify-center hover:bg-brand-burgundy hover:border-brand-burgundy transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next slide"
+            className="w-10 h-10 rounded-full border border-white/35 bg-black/25 backdrop-blur-[2px] text-white flex items-center justify-center hover:bg-brand-burgundy hover:border-brand-burgundy transition-colors cursor-pointer"
+          >
+            <ChevronRight className="w-5 h-5" aria-hidden="true" />
+          </button>
         </div>
       </div>
 

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowRight, X, MapPin, Ruler, Calendar } from 'lucide-react';
+import { ArrowRight, X, Ruler, Calendar } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { PROJECTS, type ProjectItem } from '@/lib/data';
 import { ArchImage } from './ArchImage';
@@ -70,10 +70,6 @@ export function ProjectsClient() {
                 <span className="text-brand-burgundy font-semibold uppercase">
                   Featured Case Study
                 </span>
-                <span className="text-ink-muted" aria-hidden="true">
-                  ·
-                </span>
-                <span className="text-ink-muted uppercase">{featured.location}</span>
               </div>
               <h2 className="font-headline text-[24px] font-extrabold text-charcoal uppercase">
                 {featured.title}
@@ -177,7 +173,7 @@ export function ProjectsClient() {
                   <div className="p-5 flex flex-col gap-2">
                     <div className="flex items-center justify-between gap-2 font-label text-[12px]">
                       <span className="text-brand-burgundy font-semibold uppercase">
-                        {project.location}
+                        {project.sector}
                       </span>
                       <span className="text-ink-muted tabular-nums">{project.area}</span>
                     </div>
@@ -261,11 +257,6 @@ export function ProjectsClient() {
                 <div className="flex flex-wrap items-center gap-3 font-label text-[12px] text-ink-muted">
                   <span className="text-brand-burgundy font-semibold uppercase">
                     {activeProject.sector}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                    {activeProject.location}
                   </span>
                   <span aria-hidden="true">·</span>
                   <span className="inline-flex items-center gap-1 tabular-nums">

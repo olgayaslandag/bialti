@@ -91,7 +91,7 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/products/bioclimatic/bialti-360#specs" className="hover:text-white transition-colors">
+                <Link href="/catalog" className="hover:text-white transition-colors">
                   Catalog
                 </Link>
               </li>

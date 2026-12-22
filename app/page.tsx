@@ -158,8 +158,6 @@ export default function HomePage() {
             <div className="lg:col-span-5 p-8 flex flex-col justify-center gap-4">
               <div className="flex items-center gap-2 font-label text-[12px]">
                 <span className="text-brand-burgundy font-semibold uppercase">Featured Case Study</span>
-                <span className="text-ink-muted" aria-hidden="true">·</span>
-                <span className="text-ink-muted uppercase">{featuredProject.location}</span>
               </div>
               <h3 className="font-headline text-[24px] font-extrabold text-charcoal uppercase">
                 {featuredProject.title}
@@ -208,7 +206,7 @@ export default function HomePage() {
                   </div>
                   <div className="p-5 flex flex-col gap-2">
                     <div className="flex items-center justify-between gap-2 font-label text-[11px]">
-                      <span className="text-brand-burgundy font-semibold uppercase">{project.location}</span>
+                      <span className="text-brand-burgundy font-semibold uppercase">{project.sector}</span>
                       <span className="text-ink-muted tabular-nums">{project.area}</span>
                     </div>
                     <h3 className="font-title text-[16px] font-bold text-charcoal">{project.title}</h3>
