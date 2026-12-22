@@ -109,27 +109,37 @@ export function HeroSlider() {
       onMouseLeave={() => setPaused(false)}
       aria-label="Featured outdoor living systems"
     >
-      {/* Fullscreen Background Slides */}
-      <AnimatePresence mode="sync">
-        <motion.div
-          key={slide.id}
-          initial={{ opacity: 0, scale: 1.05 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{
-            opacity: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
-            scale: { duration: 6.5, ease: 'easeOut' },
-          }}
-          className="absolute inset-0"
-        >
-          <ArchImage
-            src={slide.image}
-            alt={slide.imageAlt}
-            priority={active === 0}
-            sizes="100vw"
-          />
-        </motion.div>
-      </AnimatePresence>
+      {/* Fullscreen Background Slides — all mounted and eagerly loaded for zero-flash transitions */}
+      <div className="absolute inset-0">
+        {SLIDES.map((s, idx) => {
+          const isActive = idx === active;
+          return (
+            <motion.div
+              key={s.id}
+              initial={false}
+              animate={{
+                opacity: isActive ? 1 : 0,
+                scale: isActive ? 1 : 1.05,
+              }}
+              transition={{
+                opacity: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+                scale: { duration: isActive ? 6.5 : 0.75, ease: 'easeOut' },
+              }}
+              aria-hidden={!isActive}
+              className={`absolute inset-0 pointer-events-none ${
+                isActive ? 'z-[1]' : 'z-0'
+              }`}
+            >
+              <ArchImage
+                src={s.image}
+                alt={s.imageAlt}
+                priority
+                sizes="100vw"
+              />
+            </motion.div>
+          );
+        })}
+      </div>
 
       {/* Architectural Readability Scrims (top protects overlay header, left protects headline) */}
       <div

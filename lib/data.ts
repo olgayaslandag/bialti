@@ -10,67 +10,30 @@ export const LOCAL_FALLBACKS = {
 export const MEDIA = {
   logoLight: '/images/bialti-logo-light.png',
   logoDark: '/images/bialti-logo-dark.png',
-  heroBioclimatic:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAwESpC9bRxJ56HosYUdPPR_oSZVrPW8CfesxJ9ZXK13goGAhPYKtrpw8njrpwMDLqsBAXE5O0A6Mzd8X_hV9uGFlxCbJ5TdIG9sC9JqR_LXCe9oMgWhOcq57OgctaGpe1dVDiG6QUZD-6DebXdwkkueKnv9tfm_thqCdKv6OyfSsTfRCRTzB8q8JfMk3FG8m3DogVnU69zzsEc5m5I1l636Lmyjwt4RiSvOKHMddc0B0YiKjqrRmTnJPQ',
-  detailLouverMotor:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDne6hPg-hLm2ZioA3t17Xrb0MMJFZPVw87sYkIqfovauAvJKcDEJcHuo8TeQNCjRpDYb4MoSSHc2bYa7J2_EuI8IfZRZ-Pp_k3Amd7fZu73kli7bYtX8Sny8U6LdoDO20OII2jSG2FDZy0s5qNWRThJl8gsLVMjUfS-Sjb1LNaIWtMqVgSfB87uqd_VDs9D-3cMIzP4rWHjQpP0TogxfK69xI6WDie2i_iI0bFgVRX1Sdo_c12RNUUqqewa0M',
-  factoryCnc:
-    'https://lh3.googleusercontent.com/aida/ALJJyrARUNw4uRv3zvd_ecpjJWxO18BqdTx9jGYfR0zt-98ehrhjARZ2DRmTr5DoAoW5t1VWHfJijxvEKwFRNmU-pdYRN95BmaymVZ5gCELp3oYkb1DXYc4qSyk6MQvgtoTL_HBvK3mhJqVjYy8t-qLetR1QLWCTeMYJMcBC_BGIKF8KfE-ihdbzJ0gr2Eu9DNYdMakF74K0N3pWFRWq7Gk4pgZTHYJ7g3va7ZYOLKbRdruPh4614YA',
-  factoryProfiles:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCO0qNyzT7s375vAkNsr13JKkUK5Lu61uHgpmgSb2-5gZErXDxujFqiVOKcqIR_d_Rq1MSiG3rpRFluBXvlS--wH1oy29fFZTwoUGt54__MuIAFTzMIlxfJsEWclZ5YHgReQHyowv7NiZSz82yuF7jhYhVzQuZsc9W4ZIgY1oH_bxyDUUyREmcaGTQRnH3NaexESLG5HbI5epM5OEeIYXusm4GSunmd8Vx4LkoQrTZGoD4p3EJUNMleVA',
-  prodBioclimatic:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDEu-uUpzVszeAkpIwn4EyADF0MsnliXAUZHmR2qukId9H3FmhQ9VFOBKHptqre7mDC02IkHMQNIwZjLgv7y5ftIOVo4-VgXzScahCjuuIE67fOI9KtiYZZWWBfAgSzbKoHK4OUh2frf65PxuBS_GPgS6H8XzuVpKsMIdkbDYAuiGFWCtK2Qj3zaU2KINiCrtGLE1lisTGKQrdHzDiUjEcITwPUopZmAGWknzecJIk1n3ubz3uK3fGNz6I',
-  prodFabricPergola:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDuNdTWs_5uf948xCkjwRaKRNvES56D_ZdHbwpyCk_wFcfRB8hKM4P9XEUUV0auZQHUHV6--Px0LkfJWeh-ANxmJNAaaAewUxvT-ZAgMAlsdZ6OZc227zuEQW7A8RfEIP-piUogcvIQhBaSZ5oXdAAgVAyW7-xmrVh9Hq1eBRPf8MlMo2QdjmSldLAOE8O6rWaxroM8hnoag6fMl_qreDyN5-Ok6Dn0vwDD5uDHP6fQijCf_wxJJYr8byyKnMo',
-  prodWinterGarden:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCEQAywM2kJzpdlaeFHUe53PfoaNcx8K31CnsrwtVIcCBjwvPwIO8CLPoCKkwXVZZjTQwtRrJVTBxIcoI1yfvWDNhkKX65E3I03LpP9rAaYxX8nTnIG3o1Hq9zDsIQv9_bMWwgqAPzUaCt9HdsDGxa4HUQo-xfjOfwmVdAXXfuZBAHdMXFSPEswxVDQOGC1K256Yy6RiBp-dVMwbFHjrslby1g5x39o88wouykBGN71n3HkgMr0jVfq_RmvqQ',
-  prodGuillotineGlass:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBd2WOeqZH6i-RfpspDrn9L2nKkOk0iApno-lyj-h1xnEkYKHZbWKXc6ocDsWk6rtzdDVWjf8HMj8pfHtuL4Ozu1jlZrqMUw7jzZe8W4aIA0PJG8SSp5jleuVRhegSf8GPxzqUZBXECPyOPlqmdXzAHK4R1ttfjzpzq33gKy5pmo2Zu_LyztVmsja7i7IkThEd_Uk5E1tbhqyh-NTk-2gSuCDsCjCiw6VrypVt3O7_Aqi40PQHn-P71OI4WcDkrpA',
-  prodZipScreen:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBB65gh8r4keSbmY7aU6pLuLF7-T9rC6QOKXIvuvrYyJuH5IaySbtyYxzltMdTgg471X48z19xDMi0wfPOlv3SMr6F_afDeyKzaW3Eu_BJB4PVR-23btoK4hIfiZB3tQJcVhUv9Wz4Nmwbxotc_hXVivIIopGTKIcZEMO8gdX56OMtaSv3N0zERRl6xO-SBjx9EoxUDWBaN5zfbEx2DZp8L74_2oeXT8GWPF9ipzYdf9QDdAlNih7i_',
-  prodSlidingGlass:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDfah8L36og82E64oANtnHlr1Z0IWf75sEcegjLn29vlW7AT-8n9SngwJyylZvQ8k_f8HGdgWotQuP0gw0Q6hWVvHcCpfA-ClGEODAGSkAZR4WYniXjnMoA8h7SlAoRCEeBpsjo6gxqI7Z0SSO2rr-madjWmyGkRXV_19SRtXkeOshg9pn_NLj-51eFktxKbIlPJXjq_I9chLFsc375PhdmoPNDMR7qOKAYSmh3mwuWy-X83MjXUKRq8QMt',
-  prodWindBreaker:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCTY8ig37Cb1JYLM22gtv1eraML9jwHBKDB6-jXR7BglOTJjxuT8QNuUlfLdsh50zMjlHX-BzwVvziFyEKsqoWuIno4j7B5Du7tepNZSomKInhpndZsXknYGi4OCI8IUrwZVaSopTtJiLDUTVpx3hYRmQe0tZ2kUNvKUgBg-5DA5yeRBYbocyqQiQdFSgO4eJy7YD4cZKX8jvfGUXz4jU0-AGwdIJ7yfaEgmtgkUT7Eqwb50xZVy21Xyj6s',
-  prodSpecialSolutions:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDKAyLcKVrCIVN81COmXAjhsasnyWWJWJfHuxaab3_A2HeZcGhcBiFnzdoJ96yGn_ph5RDOlrndkIjNASCcxRawUCBYiQbhA3O_KETZ0GtORydfRXyjf0sULa9m6OL5b4u6Nma1H6m07NUc7QkG2ezJPocQyPiRbieF61lMieIx5zOaI4HcPgvbkAXXXzMC-tStQ17YsJ1BVRbT-JKlBvU6REeNYpDzq0YaMX6Tw55QHSVHBgC4bN9RP_t01L58A8Y',
-  projBodrumVilla:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDU3XUGVZFL4wtPYQEngRBNFYPUT9kZAToIrbMKs2OG1fD13QEbhInKHB4x2rFikFJsKS7X65aWmJB07WO9glK8Y49X4XV48iCxrKcU7XcY1jk0LwQnL1tZrFODo8SmJrZGN4XLjNOUOOsl00Qyyf-TzuN020sOmWnHPQVKiACGjNVrTBBZkU7Ewktyty63HW_6fKtXL-Paf6jqFLhcfKvHqWDOoaX1Qet5aOdkKM3GssIhd_EHlJFE8wK8',
-  projBosphorusRest:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDBSa9bgZlmr6gCCt6NkaODKH1p4I5g1oSCS7lpdPaOd-ipKKgInDhWsDFF4dr8GYy6XrLaDc-P-IdaW6GU-hNw9T2NY7Eh1nTMMsiN-fU60aRwjUbXC0CqFn0oVIyjOEE1SZK4MUWhLY3S-o_wD_20BeHREWroInU0kRm_DqDmWlkXNlKtRDpHS7-gV807_2bGe3rSR6iy9ySItwuwMBiENqUFphXNlCW5ywYOveNefLr0YuZDIwxOoZk6Hl0',
-  projIzmirHotel:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB5WAXzacValSQ-CcKzYdmGyIEhEJFdulma_8GcfJ3KG2_sXujvzl2y6nQ_hAcdfGfGkV_-yXo5xwyBciH1lq1WLKQuNjJR_Flii9pxhVoHMTVUjUvKETl4JFNyMLmNl_7EUbHVXsFsxEbD558qW8NVY-mJYc8wTjT_TuKK7dKbBXJcuvEdVHbLZuSEQKuvzO1cUjwkHTdrGufLCdH1C5GcwQB1diB0ToudphKgfkyTw811QztiPYaXPK4',
-  projSapancaLake:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCOoKnIvyejkcV82cfAZkun9XMB3rd8QRu5shTuau6gmO4joMFCOKAfU3h10y-4qC0PNVZj6OM4qp64zwfLF7WJa2OFov1cORMWzcUF7XwKcgtu-Q1y1BMb3kjSLYaeGfFNHG5HUZZ9M9hwsuyyNsZ1l9fBc1a964NdctsQrEuqm7cM1T_gaMvTeijKbW9MvE8Gvx7owUfIKHGQNkNexebazOIINP9eAnkyCBrzvfoAqDJfMQUYDa-ka0es',
+  heroBioclimatic: LOCAL_FALLBACKS.heroBioclimatic,
+  detailLouverMotor: LOCAL_FALLBACKS.louverMotorDetail,
+  factoryCnc: LOCAL_FALLBACKS.factoryCnc,
+  factoryProfiles: LOCAL_FALLBACKS.louverMotorDetail,
+  prodBioclimatic: LOCAL_FALLBACKS.heroBioclimatic,
+  prodFabricPergola: LOCAL_FALLBACKS.bosphorusDining,
+  prodWinterGarden: LOCAL_FALLBACKS.bodrumVilla,
+  prodGuillotineGlass: LOCAL_FALLBACKS.guillotineGlass,
+  prodZipScreen: LOCAL_FALLBACKS.bodrumVilla,
+  prodSlidingGlass: LOCAL_FALLBACKS.bosphorusDining,
+  prodWindBreaker: LOCAL_FALLBACKS.guillotineGlass,
+  prodSpecialSolutions: LOCAL_FALLBACKS.factoryCnc,
+  projBodrumVilla: LOCAL_FALLBACKS.bodrumVilla,
+  projBosphorusRest: LOCAL_FALLBACKS.bosphorusDining,
+  projIzmirHotel: LOCAL_FALLBACKS.heroBioclimatic,
+  projSapancaLake: LOCAL_FALLBACKS.guillotineGlass,
   // Convenience aliases used across pages
-  louverMotorDetail:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDne6hPg-hLm2ZioA3t17Xrb0MMJFZPVw87sYkIqfovauAvJKcDEJcHuo8TeQNCjRpDYb4MoSSHc2bYa7J2_EuI8IfZRZ-Pp_k3Amd7fZu73kli7bYtX8Sny8U6LdoDO20OII2jSG2FDZy0s5qNWRThJl8gsLVMjUfS-Sjb1LNaIWtMqVgSfB87uqd_VDs9D-3cMIzP4rWHjQpP0TogxfK69xI6WDie2i_iI0bFgVRX1Sdo_c12RNUUqqewa0M',
-  guillotineGlass:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBd2WOeqZH6i-RfpspDrn9L2nKkOk0iApno-lyj-h1xnEkYKHZbWKXc6ocDsWk6rtzdDVWjf8HMj8pfHtuL4Ozu1jlZrqMUw7jzZe8W4aIA0PJG8SSp5jleuVRhegSf8GPxzqUZBXECPyOPlqmdXzAHK4R1ttfjzpzq33gKy5pmo2Zu_LyztVmsja7i7IkThEd_Uk5E1tbhqyh-NTk-2gSuCDsCjCiw6VrypVt3O7_Aqi40PQHn-P71OI4WcDkrpA',
-  bodrumVilla:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDU3XUGVZFL4wtPYQEngRBNFYPUT9kZAToIrbMKs2OG1fD13QEbhInKHB4x2rFikFJsKS7X65aWmJB07WO9glK8Y49X4XV48iCxrKcU7XcY1jk0LwQnL1tZrFODo8SmJrZGN4XLjNOUOOsl00Qyyf-TzuN020sOmWnHPQVKiACGjNVrTBBZkU7Ewktyty63HW_6fKtXL-Paf6jqFLhcfKvHqWDOoaX1Qet5aOdkKM3GssIhd_EHlJFE8wK8',
-  bosphorusDining:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDBSa9bgZlmr6gCCt6NkaODKH1p4I5g1oSCS7lpdPaOd-ipKKgInDhWsDFF4dr8GYy6XrLaDc-P-IdaW6GU-hNw9T2NY7Eh1nTMMsiN-fU60aRwjUbXC0CqFn0oVIyjOEE1SZK4MUWhLY3S-o_wD_20BeHREWroInU0kRm_DqDmWlkXNlKtRDpHS7-gV807_2bGe3rSR6iy9ySItwuwMBiENqUFphXNlCW5ywYOveNefLr0YuZDIwxOoZk6Hl0',
+  louverMotorDetail: LOCAL_FALLBACKS.louverMotorDetail,
+  guillotineGlass: LOCAL_FALLBACKS.guillotineGlass,
+  bodrumVilla: LOCAL_FALLBACKS.bodrumVilla,
+  bosphorusDining: LOCAL_FALLBACKS.bosphorusDining,
 } as const;
 
-export const FALLBACK_MEDIA: Record<string, string> = {
-  [MEDIA.heroBioclimatic]: LOCAL_FALLBACKS.heroBioclimatic,
-  [MEDIA.detailLouverMotor]: LOCAL_FALLBACKS.louverMotorDetail,
-  [MEDIA.factoryCnc]: LOCAL_FALLBACKS.factoryCnc,
-  [MEDIA.factoryProfiles]: LOCAL_FALLBACKS.louverMotorDetail,
-  [MEDIA.prodBioclimatic]: LOCAL_FALLBACKS.heroBioclimatic,
-  [MEDIA.prodFabricPergola]: LOCAL_FALLBACKS.bosphorusDining,
-  [MEDIA.prodWinterGarden]: LOCAL_FALLBACKS.guillotineGlass,
-  [MEDIA.prodGuillotineGlass]: LOCAL_FALLBACKS.guillotineGlass,
-  [MEDIA.prodZipScreen]: LOCAL_FALLBACKS.bodrumVilla,
-  [MEDIA.prodSlidingGlass]: LOCAL_FALLBACKS.bosphorusDining,
-  [MEDIA.prodWindBreaker]: LOCAL_FALLBACKS.guillotineGlass,
-  [MEDIA.prodSpecialSolutions]: LOCAL_FALLBACKS.factoryCnc,
-  [MEDIA.projBodrumVilla]: LOCAL_FALLBACKS.bodrumVilla,
-  [MEDIA.projBosphorusRest]: LOCAL_FALLBACKS.bosphorusDining,
-  [MEDIA.projIzmirHotel]: LOCAL_FALLBACKS.heroBioclimatic,
-  [MEDIA.projSapancaLake]: LOCAL_FALLBACKS.guillotineGlass,
-};
+export const FALLBACK_MEDIA: Record<string, string> = {};
 
 export type ProductModel = {
   slug: string;

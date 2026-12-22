@@ -49,7 +49,8 @@ export function ArchImage({
       src={currentSrc}
       alt={alt}
       loading={priority ? 'eager' : 'lazy'}
-      referrerPolicy="no-referrer"
+      decoding="async"
+      referrerPolicy={currentSrc.startsWith('http') ? 'no-referrer' : undefined}
       onError={() => {
         if (stage === 0 && fallback && fallback !== src) {
           setErrorState({ src, stage: 1 });
